@@ -11,32 +11,38 @@ function Login() {
     const [error, setError] = useState("");
 
     async function handleLogin(e) {
-    e.preventDefault();
+        e.preventDefault();
 
-    if (email === "" || password === "") {
-        setError("Please fill all the fields");
-    }
-    else if (!email.includes("@") || !email.includes(".")) {
-        setError("Please enter a valid email");
-    }
-    else if (password.length < 6) {
-        setError("Password must be at least 6 characters");
-    }
-    else {
-        try {
-            const response = await axios.post("http://localhost:5000/login", {
-                email: email,
-                password: password
-            });
+        if (email === "" || password === "") {
+            setError("Please fill all the fields");
+        }
+        else if (!email.includes("@") || !email.includes(".")) {
+            setError("Please enter a valid email");
+        }
+        else if (password.length < 6) {
+            setError("Password must be at least 6 characters");
+        }
+        else {
+            try {
+                const response = await axios.post(
+                    "https://miora-backend-sbkp.onrender.com/login",
+                    {
+                        email: email,
+                        password: password
+                    }
+                );
 
-            setError(response.data.message);
-            navigate("/dashboard");
-        }
-        catch (error) {
-            setError(error.response.data.message);
+                setError(response.data.message);
+                navigate("/dashboard");
+            }
+            catch (error) {
+                setError(
+                    error.response?.data?.message ||
+                    "Unable to connect to backend"
+                );
+            }
         }
     }
-}
 
     return (
         <div className="login-container">
