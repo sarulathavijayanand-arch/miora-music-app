@@ -1,0 +1,78 @@
+
+.dashboard-container {
+    min-height: 100vh;
+    background-color: #F7F1E8;
+    padding: 30px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #DED4C9;
+    padding-bottom: 20px;
+}
+
+.dashboard-logo {
+    font-size: 32px;
+    color: #292522;
+    margin: 0;
+}
+
+.dashboard-logo span {
+    color: #A94F3C;
+}
+
+.navbar button {
+    background-color: #A94F3C;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.welcome-section {
+    margin-top: 70px;
+}
+
+.welcome-section h2 {
+    color: #292522;
+    font-size: 36px;
+}
+
+.welcome-section p {
+    color: #8B8178;
+    font-size: 17px;
+}
+
+.music-section {
+    margin-top: 45px;
+    padding: 40px;
+    background-color: #FFFDF9;
+    border-radius: 14px;
+}
+
+.music-section h3 {
+    color: #A94F3C;
+    font-size: 24px;
+}
+
+.music-section p {
+    color: #8B8178;
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 28px;
+    }
+
+    .music-section {
+        padding: 25px;
+    }
+}
+ 
